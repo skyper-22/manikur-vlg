@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ирина Овчинникова | Маникюр, педикюр и обучение в Волгограде</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #fdf8f5;
+            --text: #2b2b2b;
+            --accent: #c98a7a; /* Пудрово-розовый/терракотовый */
+            --accent-dark: #a86c5d;
+            --gold: #d4af37;
+            --white: #ffffff;
+            --soft-pink: #f7ebe6;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            font-weight: 300;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 400;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* --- HERO --- */
+        .hero {
+            height: 100vh;
+            min-height: 620px;
+            /* Заглушка с маникюром, потом заменим на её фото */
+            background: linear-gradient(rgba(43, 43, 43, 0.35), rgba(43, 43, 43, 0.55)), url('https://images.unsplash.com/photo-1604654894610-df63bc536371?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+            padding: 20px;
+        }
+
+        .hero-badge {
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(5px);
+            padding: 8px 18px;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+            border: 1px solid rgba(255,255,255,0.3);
+        }
+
+        .hero h1 {
+            font-size: 3.8rem;
+            margin-bottom: 10px;
+            letter-spacing: 1px;
+            text-shadow: 2px 2px 6px rgba(0,0,0,0.4);
+            line-height: 1.1;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            font-weight: 400;
+            margin-bottom: 30px;
+            max-width: 600px;
+            text-shadow: 1px 1px 4px rgba(0,0,0,0.5);
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--accent);
+            color: var(--white);
+            padding: 16px 42px;
+            text-decoration: none;
+            border-radius: 4px;
+            font-weight: 500;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(201, 138, 122, 0.4);
+        }
+
+        .btn:hover {
+            background-color: var(--accent-dark);
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1px solid var(--white);
+            box-shadow: none;
+            margin-left: 10px;
+        }
+
+        .btn-outline:hover {
+            background: var(--white);
+            color: var(--text);
+        }
+
+        /* --- О СЕБЕ --- */
+        .about {
+            padding: 80px 20px;
+            text-align: center;
+            background-color: var(--bg);
+        }
+
+        .about h2 {
+            font-size: 2.8rem;
+            margin-bottom: 20px;
+            color: var(--text);
+        }
+
+        .about p {
+            max-width: 720px;
+            margin: 0 auto;
+            font-size: 1.05rem;
+            color: #555;
+        }
+
+        /* --- УСЛУГИ И ПРАЙС --- */
+        .services {
+            padding: 80px 20px;
+            background-color: var(--white);
+            text-align: center;
+        }
+
+        .services h2 {
+            font-size: 2.8rem;
+            margin-bottom: 40px;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 25px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .service-card {
+            border: 1px solid #eee;
+            padding: 35px 25px;
+            border-radius: 8px;
+            background: var(--bg);
+            transition: transform 0.3s, box-shadow 0.3s;
+            position: relative;
+        }
+
+        .service-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.06);
+        }
+
+        .service-card h3 {
+            font-size: 1.6rem;
+            margin-bottom: 10px;
+            color: var(--text);
+        }
+
+        .service-card .price {
+            font-size: 1.4rem;
+            font-weight: 500;
+            color: var(--accent);
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .service-card p {
+            font-size: 0.95rem;
+            color: #666;
+        }
+
+        /* --- БЛОК КУРСОВ (ВАЖНО ДЛЯ НЕЁ) --- */
+        .courses {
+            padding: 80px 20px;
+            background: linear-gradient(rgba(43, 43, 43, 0.85), rgba(43, 43, 43, 0.85)), url('https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;
+            color: white;
+            text-align: center;
+        }
+
+        .courses h2 {
+            font-size: 2.8rem;
+            margin-bottom: 20px;
+            color: var(--white);
+        }
+
+        .courses p {
+            max-width: 650px;
+            margin: 0 auto 30px auto;
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .course-tags {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 35px;
+        }
+
+        .course-tags span {
+            background: rgba(255,255,255,0.12);
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-size: 0.95rem;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        /* --- ПОРТФОЛИО --- */
+        .portfolio {
+            padding: 80px 20px;
+            background-color: var(--bg);
+            text-align: center;
+        }
+
+        .portfolio h2 { font-size: 2.8rem; margin-bottom: 40px; }
+
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 15px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .portfolio-grid img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            border-radius: 6px;
+            transition: opacity 0.3s;
+        }
+
+        .portfolio-grid img:hover { opacity: 0.85; }
+
+        /* --- ПРЕИМУЩЕСТВА --- */
+        .features {
+            padding: 80px 20px;
+            background-color: var(--soft-pink);
+            text-align: center;
+        }
+
+        .features h2 { font-size: 2.8rem; margin-bottom: 40px; }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            max-width: 950px;
+            margin: 0 auto;
+        }
+
+        .feature h4 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.4rem;
+            margin-bottom: 10px;
+            color: var(--accent-dark);
+        }
+
+        .feature p { font-size: 0.95rem; color: #555; }
+
+        /* --- ФУТЕР --- */
+        footer {
+            background-color: #1f1f1f;
+            color: #999;
+            text-align: center;
+            padding: 45px 20px;
+            font-size: 0.9rem;
+        }
+
+        footer .socials {
+            margin-bottom: 15px;
+        }
+
+        footer a {
+            color: var(--accent);
+            text-decoration: none;
+            margin: 0 12px;
+            font-weight: 500;
+        }
+
+        /* --- АДАПТИВ --- */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.6rem; }
+            .hero p { font-size: 1rem; }
+            .btn-outline { margin-left: 0; margin-top: 10px; }
+            .about h2, .services h2, .courses h2, .portfolio h2, .features h2 { font-size: 2.2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="hero-badge">Волгоград • Тихая студия</div>
+        <h1>Ирина Овчинникова</h1>
+        <p>Маникюр, педикюр и обучение с нуля. Гарантия качества и индивидуальный подход.</p>
+        <div>
+            <a href="#services" class="btn">Записаться онлайн</a>
+            <a href="#courses" class="btn btn-outline">Курсы маникюра</a>
+        </div>
+    </section>
+
+    <!-- О СЕБЕ -->
+    <section class="about">
+        <div class="container">
+            <h2>Красота в деталях</h2>
+            <p>Меня зовут Ирина. Я — сертифицированный мастер маникюра и педикюра в Волгограде, а также преподаватель курсов. Работаю в тихой, уютной студии, где вы можете расслабиться и получить идеальный результат. Мои ученицы успешно начинают карьеру с нуля.</p>
+        </div>
+    </section>
+
+    <!-- УСЛУГИ -->
+    <section class="services" id="services">
+        <div class="container">
+            <h2>Услуги и прайс</h2>
+            <div class="services-grid">
+                <div class="service-card">
+                    <h3>Маникюр</h3>
+                    <span class="price">от 2 000 ₽</span>
+                    <p>Аппаратный/комбинированный маникюр, покрытие гель-лаком, дизайн.</p>
+                </div>
+                <div class="service-card">
+                    <h3>Педикюр</h3>
+                    <span class="price">от 2 500 ₽</span>
+                    <p>Бережный педикюр с покрытием, уход за кожей стоп.</p>
+                </div>
+                <div class="service-card">
+                    <h3>Обучение с нуля</h3>
+                    <span class="price">Курсы</span>
+                    <p>Практический курс: от базы до первых клиентов. Поддержка после обучения.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- КУРСЫ -->
+    <section class="courses" id="courses">
+        <div class="container">
+            <h2>Обучение маникюру и педикюру</h2>
+            <p>Хотите освоить востребованную профессию и работать на себя? Я помогу пройти путь с нуля до уверенного мастера. В программе — отработка на моделях, современные материалы и секреты скорости.</p>
+            <div class="course-tags">
+                <span>С нуля</span>
+                <span>Отработка на моделях</span>
+                <span>Сертификат</span>
+                <span>Поддержка 24/7</span>
+            </div>
+            <a href="https://t.me/irinkanaails_vlg" class="btn">Узнать о курсах</a>
+        </div>
+    </section>
+
+    <!-- ПОРТФОЛИО -->
+    <section class="portfolio">
+        <div class="container">
+            <h2>Мои работы</h2>
+            <div class="portfolio-grid">
+                <!-- Заглушки, потом заменим на её работы -->
+                <img src="https://images.unsplash.com/photo-1604654894610-df63bc536371?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Маникюр 1">
+                <img src="https://images.unsplash.com/photo-1632345031435-8727f6897d53?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Маникюр 2">
+                <img src="https://images.unsplash.com/photo-1519014816548-bf5fe059798b?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Маникюр 3">
+                <img src="https://images.unsplash.com/photo-1610992015732-2449b76344bc?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Маникюр 4">
+            </div>
+        </div>
+    </section>
+
+    <!-- ПРЕИМУЩЕСТВА -->
+    <section class="features">
+        <div class="container">
+            <h2>Почему выбирают меня?</h2>
+            <div class="features-grid">
+                <div class="feature">
+                    <h4>Тихая студия</h4>
+                    <p>Уютная атмосфера в центре города, без спешки и лишних разговоров.</p>
+                </div>
+                <div class="feature">
+                    <h4>Гарантия</h4>
+                    <p>Ношусь долго, покрытие держится до 4 недель. Даю гарантию на работы.</p>
+                </div>
+                <div class="feature">
+                    <h4>Индивидуальный подход</h4>
+                    <p>Подберем форму, цвет и дизайн под ваш стиль и образ жизни.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ФУТЕР -->
+    <footer>
+        <div class="container">
+            <div class="socials">
+                <a href="https://t.me/irinkanaails_vlg" target="_blank">Telegram</a>
+                <a href="#">WhatsApp</a>
+                <a href="#">ВКонтакте</a>
+            </div>
+            <p>© 2026 Ирина Овчинникова | Волгоград</p>
+            <p style="margin-top: 8px; font-size: 0.8rem; opacity: 0.7;">Макет сайта — готов к доработке под ваши фото и тексты</p>
+        </div>
+    </footer>
+
+</body>
+</html>
